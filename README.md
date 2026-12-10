@@ -122,14 +122,13 @@ Financial_Fraud_Detection_MLOps/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
-
+```
 ## Project Execution
 
 ### 1. Clone the Repository
 
 ```powershell
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Financial_Fraud_Detection_MLOps
+git clone https://github.com/Chaithanya319/Financial_Fraud_Detection_MLOps.git
 ```
 
 ### 2. Create Virtual Environment
