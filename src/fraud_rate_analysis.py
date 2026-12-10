@@ -1,0 +1,48 @@
+import pandas as pd
+from pathlib import Path
+
+DATA_DIR = Path("data/processed/financial_fraud_data")
+
+files = sorted(DATA_DIR.glob("*.parquet"))
+
+results = []
+
+for file in files:
+
+    df = pd.read_parquet(
+        file,
+        columns=["type", "isFraud"]
+    )
+
+    summary = (
+        df.groupby("type", observed=True)
+        .agg(
+            Total_Transactions=("isFraud", "count"),
+            Fraud_Transactions=("isFraud", "sum")
+        )
+        .reset_index()
+    )
+
+    results.append(summary)
+
+final_df = pd.concat(results, ignore_index=True)
+
+final_summary = (
+    final_df.groupby("type", observed=True)[
+        ["Total_Transactions", "Fraud_Transactions"]
+    ]
+    .sum()
+    .reset_index()
+)
+
+final_summary["Fraud_Percentage"] = (
+    final_summary["Fraud_Transactions"]
+    / final_summary["Total_Transactions"]
+) * 100
+
+print("\nFRAUD RATE BY TRANSACTION TYPE")
+print("=" * 70)
+
+print(final_summary.to_string(index=False))
+
+print("\nFRAUD RATE ANALYSIS COMPLETED")
