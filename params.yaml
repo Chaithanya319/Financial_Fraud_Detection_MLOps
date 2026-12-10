@@ -1,0 +1,50 @@
+# Project Configuration
+project:
+  name: Financial_Fraud_Detection_MLOps
+  random_state: 42
+
+# Dataset Configuration
+data:
+  target_column: isFraud
+  test_size: 0.20
+  random_state: 42
+
+# Preprocessing
+preprocessing:
+  remove_duplicates: true
+  handle_missing_values: true
+  handle_outliers: true
+  scaling: true
+  encoding: true
+
+# Feature Selection
+feature_selection:
+  enabled: true
+
+# Imbalanced Dataset Handling
+imbalance:
+  enabled: true
+  method: class_weight
+
+# Model Configuration
+models:
+  logistic_regression: true
+  decision_tree: true
+  random_forest: true
+  naive_bayes: true
+  xgboost: true
+  knn: true
+
+# Model Evaluation
+evaluation:
+  metrics:
+    - precision
+    - recall
+    - f1_score
+    - roc_auc
+    - average_precision
+
+# Experiment Tracking
+mlflow:
+  experiment_name: Financial_Fraud_Detection
+  tracking_uri: mlruns
