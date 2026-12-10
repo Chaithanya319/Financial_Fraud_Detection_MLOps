@@ -1,0 +1,7 @@
+Model,Training_Time_Seconds,Status,Model_Path
+Logistic Regression,0.39,Success,models\logistic_regression.pkl
+Decision Tree,1.97,Success,models\decision_tree.pkl
+Random Forest,4.66,Success,models\random_forest.pkl
+Naive Bayes,0.09,Success,models\naive_bayes.pkl
+XGBoost,2.24,Success,models\xgboost.pkl
+KNN,0.02,Success,models\knn.pkl

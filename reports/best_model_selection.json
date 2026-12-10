@@ -1,0 +1,10 @@
+{
+    "selected_model": "XGBoost",
+    "model_file": "models\\best_model.pkl",
+    "precision": 0.934473,
+    "recall": 0.998174,
+    "f1_score": 0.965274,
+    "roc_auc": 0.999803,
+    "pr_auc": 0.998689,
+    "selection_reason": "Highest F1 score among models evaluated on the full test dataset"
+}
